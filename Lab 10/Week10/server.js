@@ -13,10 +13,20 @@ const plants = [
     { id: 2, name: "Snake Plant", species: "Dracaena trifasciata", description: "A hardy plant with upright, sword-shaped leaves." },
     { id: 3, name: "Golden Pothos", species: "Epipremnum aureum", description: "A trailing vine that grows well indoors." },
     { id: 4, name: "Peace Lily", species: "Spathiphyllum wallisii", description: "A shade-tolerant plant with white flowers." },
-    { id: 5, name: "Aloe Vera", species: "Aloe vera", description: "A succulent with thick, water-storing leaves." }
+    { id: 5, name: "Aloe Vera", species: "Aloe vera", description: "A succulent with thick, water-storing leaves." },
+    { id: 6, name: "Spider Plant", species: "Chlorophytum comosum", description: "An adaptable plant with arching leaves and small plantlets." },
+    { id: 7, name: "Rubber Plant", species: "Ficus elastica", description: "A tropical tree with broad, glossy leaves." },
+    { id: 8, name: "Jade Plant", species: "Crassula ovata", description: "A drought-tolerant succulent with thick, rounded leaves." },
+    { id: 9, name: "ZZ Plant", species: "Zamioculcas zamiifolia", description: "A low-maintenance plant with waxy, upright leaves." },
+    { id: 10, name: "English Ivy", species: "Hedera helix", description: "A trailing vine with lobed leaves." },
+    { id: 11, name: "Fiddle-Leaf Fig", species: "Ficus lyrata", description: "A tall indoor tree with large, violin-shaped leaves." },
+    { id: 12, name: "Chinese Evergreen", species: "Aglaonema commutatum", description: "A tolerant foliage plant with patterned leaves." },
+    { id: 13, name: "Boston Fern", species: "Nephrolepis exaltata", description: "A fern with graceful, feathery fronds." },
+    { id: 14, name: "Bird of Paradise", species: "Strelitzia reginae", description: "A tropical plant with broad leaves and vivid flowers." },
+    { id: 15, name: "String of Pearls", species: "Curio rowleyanus", description: "A trailing succulent with round, bead-like leaves." }
 ];
 
-let nextId = 6;
+let nextId = 16;
 
 function validatePlant(body) {
     if (!body || typeof body !== "object" || Array.isArray(body)) {
