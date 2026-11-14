@@ -1,0 +1,76 @@
+:root {
+    --font-family: 'Arial', sans-serif;
+    --color-primary: #202938;
+    --color-background: #f3f3f3;
+    --color-text: #333333;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+button,input,select{
+    font: inherit;
+}
+
+.container {
+    width: min(1200px, 92% - 2rem);
+    margin: 0 auto;
+}
+
+.hero{
+    padding: 52px 0 32px;
+}
+
+.hero h1 {
+    margin: 7px 0 16px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: -0.04rem;
+}
+
+.hero > p:last-child{
+    color: #657184;
+    font-size: 1.25rem;
+}
+
+.hero-text{
+    color: #58718f;
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 0.01rem;
+}
+
+.panel, .creature-form{
+    background: white;
+    border: 1px solid #d9d9d9;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(32, 41, 56, 0.08);
+}
+
+.panel{
+    padding: 26px;
+}
+
+h2{
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.creature-form{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;  
+}
+
+label{
+    display: grid;
+    gap: 7px;
+    color: #475569;
+}
