@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Login from "./components/login.jsx";
+import Register from "./components/register.jsx";
 
 const emptyForm = {
   name: "",
@@ -8,6 +9,11 @@ const emptyForm = {
 };
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(localStorage.getItem("token")),
+  );
+  const [authView, setAuthView] = useState("login");
+  const [authMessage, setAuthMessage] = useState("");
   const [plants, setPlants] = useState([]);
   const [formData, setFormData] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
@@ -15,6 +21,18 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  function getAuthHeaders() {
+    const token = localStorage.getItem("token");
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    setIsAuthenticated(false);
+    setAuthView("login");
+  }
 
   async function loadPlants(searchTerm = search) {
     setLoading(true);
@@ -59,7 +77,10 @@ function App() {
     try {
       const response = await fetch(url, {
         method,
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...getAuthHeaders(),
+        },
         body: JSON.stringify(formData),
       });
       const data = await response.json();
@@ -101,6 +122,7 @@ function App() {
     try {
       const response = await fetch(`/api/plants/${id}`, {
         method: "DELETE",
+        headers: getAuthHeaders(),
       });
 
       const data = await response.json();
@@ -135,7 +157,52 @@ function App() {
 
   return (
     <main className="container">
-      <Login />
+      {isAuthenticated ? (
+        <button type="button" onClick={handleLogout}>
+          Logout
+        </button>
+      ) : (
+        <section>
+          {authMessage && <p className="success" role="status">{authMessage}</p>}
+          {authView === "login" ? (
+            <>
+              <Login
+                onLogin={() => {
+                  setIsAuthenticated(true);
+                  setAuthMessage("");
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthView("register");
+                  setAuthMessage("");
+                }}
+              >
+                Create an account
+              </button>
+            </>
+          ) : (
+            <>
+              <Register
+                onRegistered={() => {
+                  setAuthView("login");
+                  setAuthMessage("Registration successful. Please log in.");
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthView("login");
+                  setAuthMessage("");
+                }}
+              >
+                Back to Login
+              </button>
+            </>
+          )}
+        </section>
+      )}
         <header className="hero">
             <p className="hero-text">Plant Management</p>
             <h1>Plant Catalog</h1>
