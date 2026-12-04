@@ -1,5 +1,14 @@
 import mongoose from "mongoose";
 
+export const PLANT_CATEGORIES = [
+  "Houseplant",
+  "Flowering",
+  "Succulent",
+  "Herb",
+  "Tree",
+  "Other",
+];
+
 const plantSchema = new mongoose.Schema(
   {
     name: {
@@ -9,6 +18,13 @@ const plantSchema = new mongoose.Schema(
     },
     species: {
       type: String,
+      required: true,
+      trim: true,
+    },
+    category: {
+      type: String,
+      enum: PLANT_CATEGORIES,
+      default: "Other",
       required: true,
       trim: true,
     },

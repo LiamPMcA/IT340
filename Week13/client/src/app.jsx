@@ -5,8 +5,18 @@ import Register from "./components/register.jsx";
 const emptyForm = {
   name: "",
   species: "",
+  category: "Other",
   description: "",
 };
+
+const plantCategories = [
+  "Houseplant",
+  "Flowering",
+  "Succulent",
+  "Herb",
+  "Tree",
+  "Other",
+];
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
@@ -18,6 +28,7 @@ function App() {
   const [formData, setFormData] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -34,12 +45,15 @@ function App() {
     setAuthView("login");
   }
 
-  async function loadPlants(searchTerm = search) {
+  async function loadPlants(searchTerm = search, selectedCategory = categoryFilter) {
     setLoading(true);
     setError("");
     try {
+      const params = new URLSearchParams();
+      if (searchTerm) params.set("search", searchTerm);
+      if (selectedCategory) params.set("category", selectedCategory);
       const response = await fetch(
-        `/api/plants?search=${encodeURIComponent(searchTerm)}`,
+        `/api/plants?${params.toString()}`,
       );
       const data = await response.json();
       if (!response.ok) {
@@ -107,6 +121,7 @@ function App() {
     setFormData({
       name: plant.name,
       species: plant.species,
+      category: plant.category || "Other",
       description: plant.description,
     });
     setMessage("");
@@ -152,7 +167,13 @@ function App() {
   function handleSearch(event) {
     const value = event.target.value;
     setSearch(value);
-    loadPlants(value);
+    loadPlants(value, categoryFilter);
+  }
+
+  function handleCategoryFilter(event) {
+    const value = event.target.value;
+    setCategoryFilter(value);
+    loadPlants(search, value);
   }
 
   return (
@@ -232,6 +253,19 @@ function App() {
                         required
                     />
                 </label>
+                <label>
+                    Category:
+                    <select
+                        name="category"
+                        value={formData.category}
+                        onChange={handleChange}
+                        required
+                    >
+                        {plantCategories.map((category) => (
+                            <option key={category} value={category}>{category}</option>
+                        ))}
+                    </select>
+                </label>
                 <label className="wide">
                     Description:
                     <textarea
@@ -268,6 +302,15 @@ function App() {
                 value={search}
                 onChange={handleSearch}
                 />
+                <label>
+                    Category:
+                    <select value={categoryFilter} onChange={handleCategoryFilter}>
+                        <option value="">All categories</option>
+                        {plantCategories.map((category) => (
+                            <option key={category} value={category}>{category}</option>
+                        ))}
+                    </select>
+                </label>
             </div>
             {loading ? (
                 <p>Loading plants...</p>
@@ -281,6 +324,7 @@ function App() {
                         <li key={plant._id} className="plant-card">
                             <h3>{plant.name}</h3>
                             <p><strong>Species:</strong> {plant.species}</p>
+                            <p><strong>Category:</strong> {plant.category || "Other"}</p>
                             <p><strong>Description:</strong> {plant.description}</p>
                             <div className="card-actions">
                                 <button onClick={() => handleEdit(plant)}>Edit</button>

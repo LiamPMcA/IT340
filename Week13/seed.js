@@ -8,16 +8,19 @@ const plants = [
   {
     name: 'Monstera',
     species: 'Monstera deliciosa',
+    category: 'Houseplant',
     description: 'A tropical plant with large, split leaves.',
   },
   {
     name: 'Snake Plant',
     species: 'Dracaena trifasciata',
+    category: 'Houseplant',
     description: 'A hardy plant with upright, sword-shaped leaves.',
   },
   {
     name: 'Golden Pothos',
     species: 'Epipremnum aureum',
+    category: 'Houseplant',
     description: 'A trailing vine that grows well indoors.',
   },
 ];
