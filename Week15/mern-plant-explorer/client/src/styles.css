@@ -12,4 +12,28 @@ select{border:1px solid #dfe5db;border-radius:4px;background:#fff;padding:11px 1
 .loading-state,.empty-state{text-align:center;padding:55px 15px;color:#788477}.spinner{width:30px;height:30px;border:3px solid #dce5d9;border-top-color:#547456;border-radius:50%;margin:auto;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.loading-state p,.empty-state p{font-size:12px}.empty-state>span{font-size:35px;color:#8ca187}.empty-state h3{font:600 23px 'Playfair Display',serif;color:#354b38;margin:10px 0}.empty-state button,.error-message button{background:#294333;color:white;border:0;border-radius:3px;padding:10px 15px;font-size:11px;cursor:pointer}.error-message{background:#fff2ef;border:1px solid #f0c9c1;color:#8b4035;padding:15px;border-radius:4px;font-size:12px}.error-message button{margin-left:10px;background:#8b4035}
 footer{border-top:1px solid #e3e8df;padding:22px max(7vw,24px);display:flex;justify-content:space-between;color:#879185;font-size:9px;letter-spacing:1.3px}
 @media(max-width:800px){.plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-row{flex-wrap:wrap}.filter-row label{min-width:28%}.clear-button{margin-left:auto}.section-heading{align-items:start;gap:15px;flex-direction:column}}
-@media(max-width:560px){.hero{min-height:390px}.hero-copy{padding:60px 0}.hero-decoration{right:-70px;top:120px;font-size:240px}.nav-label{font-size:8px}.library{padding:45px 17px 55px}.search-row{flex-direction:column}.sort-control{justify-content:space-between}.filter-row label{min-width:100%}.clear-button{margin-left:0}.plant-grid{grid-template-columns:1fr}.plant-image{height:210px}.collection-note{line-height:1.5}footer{gap:10px;flex-direction:column}}
+@media(max-width:560px){.hero{min-height:390px}.hero-copy{padding:60px 0}.hero-decoration{right:-70px;top:120px;font-size:240px}.nav-label{font-size:8px}.library{padding:45px 17px 55px}.search-row{flex-direction:column}.sort-control{justify-content:space-between}.filter-row label{min-width:100%}.clear-button{margin-left:0}.plant-grid{grid-template-columns:1fr}.plant-image{height:210px}.collection-note{line-height:1.5}footer{gap:10px;flex-direction:column}.filter-panel{padding:16px 14px}.filter-row select,.filter-row button,.sort-control select{min-height:44px}.favorite-button{width:44px;height:44px}.results-line{flex-wrap:wrap;gap:8px}}
+.filter-options{display:contents}.mobile-filter-toggle{display:none}
+@media(max-width:560px){.mobile-filter-toggle{display:block;background:#fff;border:1px solid #dfe5db;border-radius:4px;color:#607b60;padding:10px 12px;font-size:11px;cursor:pointer}.filter-options{display:none;flex:0 0 100%;flex-direction:column;gap:14px}.filter-options.open{display:flex}}
+
+.details-button,.back-button{min-height:44px;border:1px solid #dfe5db;border-radius:4px;background:#fff;color:#48634a;padding:10px 14px;font-size:12px;cursor:pointer}
+.details-button{margin-top:14px}
+.details-button:hover,.back-button:hover{background:#f2f5ef}
+.details-button:focus-visible,.back-button:focus-visible{outline:2px solid #547456;outline-offset:2px}
+.plant-detail{padding:20px;background:#fff;border:1px solid #e7eae2;border-radius:6px}
+.back-button{margin-bottom:18px}
+.plant-detail-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px}
+.plant-detail-image{min-height:360px;display:grid;place-items:center;overflow:hidden;background:#dfe8d9;color:#607b60;font-size:42px}
+.plant-detail-image img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.plant-detail-content{min-width:0;padding:8px 0}
+.plant-detail-content h2{margin:0;color:#263b2d;font:600 34px 'Playfair Display',serif}
+.plant-detail-content .scientific{font-size:14px}
+.detail-description{color:#657267;font-size:13px;line-height:1.7}
+.detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.detail-facts>div{border-top:1px solid #edf0e9;padding-top:12px}
+.detail-facts dt{color:#7c887b;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.detail-facts dd{margin:7px 0 0;color:#39483c;font-size:13px;line-height:1.6}
+.detail-facts ul{margin:0;padding-left:18px}
+.wildlife-fact{grid-column:1/-1}
+@media(max-width:800px){.plant-detail-layout{grid-template-columns:1fr}.plant-detail-image,.plant-detail-image img{min-height:260px}}
+@media(max-width:560px){.plant-detail{padding:14px}.plant-detail-layout{gap:18px}.plant-detail-image,.plant-detail-image img{min-height:210px}.plant-detail-content h2{font-size:28px}.detail-facts{grid-template-columns:1fr}}

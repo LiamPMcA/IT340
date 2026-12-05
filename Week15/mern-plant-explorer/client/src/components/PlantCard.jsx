@@ -1,4 +1,4 @@
-export default function PlantCard({ plant, isFavorite, onToggleFavorite }) {
+export default function PlantCard({ plant, isFavorite, onToggleFavorite, onViewDetails }) {
   return (
     <article className="plant-card">
       <div className="plant-image">
@@ -25,6 +25,9 @@ export default function PlantCard({ plant, isFavorite, onToggleFavorite }) {
           <span>☀️ {plant.sunlight}</span>
           <span>💧 {plant.moisture}</span>
         </div>
+        <button type="button" className="details-button" onClick={onViewDetails}>
+          View details
+        </button>
       </div>
     </article>
   );

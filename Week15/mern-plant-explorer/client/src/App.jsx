@@ -7,11 +7,13 @@ const initialFilters = { search: "", category: "", sunlight: "", moisture: "", s
 export default function App() {
   const [filters, setFilters] = useState(initialFilters);
   const [plants, setPlants] = useState([]);
+  const [selectedPlant, setSelectedPlant] = useState(null);
   const [favorites, setFavorites] = useState(() => {
     const savedFavorites = localStorage.getItem("favoritePlantIds");
     return savedFavorites ? JSON.parse(savedFavorites) : [];
   });
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -63,6 +65,8 @@ export default function App() {
   const activeCount =
     Object.entries(filters).filter(([key, value]) => key !== "sort" && value).length +
     Number(showFavoritesOnly);
+  const activeFilterCount = [filters.category, filters.sunlight, filters.moisture]
+    .filter(Boolean).length;
 
   return (
     <main>
@@ -98,21 +102,35 @@ export default function App() {
             </label>
           </div>
           <div className="filter-row">
-            <label>PLANT TYPE
-              <select value={filters.category} onChange={e => update("category", e.target.value)}>
-                <option value="">All types</option><option>Perennial</option><option>Tree</option><option>Grass</option><option>Fern</option>
-              </select>
-            </label>
-            <label>SUNLIGHT
-              <select value={filters.sunlight} onChange={e => update("sunlight", e.target.value)}>
-                <option value="">Any sunlight</option><option>Full Sun</option><option>Part Shade</option><option>Shade</option>
-              </select>
-            </label>
-            <label>MOISTURE
-              <select value={filters.moisture} onChange={e => update("moisture", e.target.value)}>
-                <option value="">Any moisture</option><option>Dry</option><option>Average</option><option>Moist</option>
-              </select>
-            </label>
+            <button
+              type="button"
+              className="mobile-filter-toggle"
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="mobile-plant-filters"
+              onClick={() => setMobileFiltersOpen(open => !open)}
+            >
+              Filters ({activeFilterCount})
+            </button>
+            <div
+              id="mobile-plant-filters"
+              className={`filter-options${mobileFiltersOpen ? " open" : ""}`}
+            >
+              <label>PLANT TYPE
+                <select value={filters.category} onChange={e => update("category", e.target.value)}>
+                  <option value="">All types</option><option>Perennial</option><option>Tree</option><option>Grass</option><option>Fern</option>
+                </select>
+              </label>
+              <label>SUNLIGHT
+                <select value={filters.sunlight} onChange={e => update("sunlight", e.target.value)}>
+                  <option value="">Any sunlight</option><option>Full Sun</option><option>Part Shade</option><option>Shade</option>
+                </select>
+              </label>
+              <label>MOISTURE
+                <select value={filters.moisture} onChange={e => update("moisture", e.target.value)}>
+                  <option value="">Any moisture</option><option>Dry</option><option>Average</option><option>Moist</option>
+                </select>
+              </label>
+            </div>
             <button
               type="button"
               className={`favorites-toggle${showFavoritesOnly ? " active" : ""}`}
@@ -121,22 +139,71 @@ export default function App() {
             >
               ♥ Favorites ({favorites.length})
             </button>
-            <button className="clear-button" onClick={clearFilters}>Reset filters ↺</button>
+            <button type="button" className="clear-button" onClick={clearFilters}>Reset filters ↺</button>
           </div>
           <div className="results-line"><span>{loading ? "Searching the collection…" : `${visiblePlants.length} ${visiblePlants.length === 1 ? "plant" : "plants"} found`}</span><span>{activeCount ? `${activeCount} filter${activeCount > 1 ? "s" : ""} active` : "Showing all plants"}</span></div>
         </section>
 
-        {error && <div className="error-message" role="alert"><strong>Unable to load plants.</strong> {error} <button onClick={() => setFilters(f => ({...f}))}>Try again</button></div>}
-        {loading ? <div className="loading-state"><div className="spinner"></div><p>Gathering the green things…</p></div> :
-          !error && visiblePlants.length === 0 ? <div className="empty-state"><span>☘</span><h3>{showFavoritesOnly ? "No favorite plants match those choices." : "No plants match those choices."}</h3><p>Try changing a search term or clearing one of the filters.</p><button onClick={clearFilters}>Clear all filters</button></div> :
-          !error && <div className="plant-grid">{visiblePlants.map(plant => (
+        {selectedPlant ? (
+          <article className="plant-detail" aria-labelledby="plant-detail-title">
+            <button type="button" className="back-button" onClick={() => setSelectedPlant(null)}>
+              ← Back to plants
+            </button>
+            <div className="plant-detail-layout">
+              <div className="plant-detail-image">
+                {selectedPlant.imageUrl
+                  ? <img src={selectedPlant.imageUrl} alt={selectedPlant.commonName} />
+                  : <span aria-hidden="true">🌿</span>}
+              </div>
+              <div className="plant-detail-content">
+                <p className="eyebrow dark">{selectedPlant.category}</p>
+                <h2 id="plant-detail-title">{selectedPlant.commonName}</h2>
+                <p className="scientific">{selectedPlant.scientificName}</p>
+                <p className="detail-description">{selectedPlant.description}</p>
+                <dl className="detail-facts">
+                  <div>
+                    <dt>Mature size</dt>
+                    <dd>{selectedPlant.matureSize || "Not specified"}</dd>
+                  </div>
+                  <div>
+                    <dt>Bloom season</dt>
+                    <dd>{selectedPlant.bloomSeason?.length
+                      ? selectedPlant.bloomSeason.join(", ")
+                      : selectedPlant.category === "Fern" ? "Does not flower" : "Not specified"}</dd>
+                  </div>
+                  <div>
+                    <dt>Native range</dt>
+                    <dd>{selectedPlant.nativeRange || "Not specified"}</dd>
+                  </div>
+                  <div className="wildlife-fact">
+                    <dt>Wildlife benefits</dt>
+                    <dd>
+                      {selectedPlant.wildlifeBenefits?.length
+                        ? <ul>{selectedPlant.wildlifeBenefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
+                        : "Not specified"}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+        ) : error ? (
+          <div className="error-message" role="alert"><strong>Unable to load plants.</strong> {error} <button onClick={() => setFilters(f => ({...f}))}>Try again</button></div>
+        ) : loading ? (
+          <div className="loading-state"><div className="spinner"></div><p>Gathering the green things…</p></div>
+        ) : visiblePlants.length === 0 ? (
+          <div className="empty-state"><span>☘</span><h3>{showFavoritesOnly ? "No favorite plants match those choices." : "No plants match those choices."}</h3><p>Try changing a search term or clearing one of the filters.</p><button onClick={clearFilters}>Clear all filters</button></div>
+        ) : (
+          <div className="plant-grid">{visiblePlants.map(plant => (
             <PlantCard
               key={plant._id}
               plant={plant}
               isFavorite={favorites.includes(plant._id)}
               onToggleFavorite={() => toggleFavorite(plant._id)}
+              onViewDetails={() => setSelectedPlant(plant)}
             />
-          ))}</div>}
+          ))}</div>
+        )}
       </section>
       <footer><span>FIELDNOTES / NATIVE PLANT LIBRARY</span><span>Made for curious growers.</span></footer>
     </main>

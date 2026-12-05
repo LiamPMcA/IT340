@@ -1,9 +1,10 @@
 # Native Plant Explorer — MERN Stack
 
-A classroom-ready MERN application demonstrating **three advanced features**:
+A classroom-ready MERN application demonstrating these features:
 1. **Advanced search** — searches common name, scientific name, and description.
 2. **Multiple filters** — category, sunlight, and moisture can be combined.
 3. **Sorting** — sort by common name (A–Z / Z–A) or newest additions.
+4. **Plant details** — cards open a detail view with mature size, bloom season, native range, and wildlife benefits.
 
 The app uses React + Vite, Express, MongoDB, and Mongoose. It includes sample native-plant data, responsive styling, loading states, and API error handling as supporting implementation details.
 
@@ -62,7 +63,7 @@ Open the URL printed by Vite (normally `http://localhost:5173`).
 
 # API
 - `GET /api/plants` — returns plants; supports `search`, `category`, `sunlight`, `moisture`, and `sort` query parameters.
-- `GET /api/plants/:id` — returns one plant.
+- `GET /api/plants/:id` — returns one plant, including mature size, bloom season, native range, and wildlife benefits.
 - `GET /api/health` — health check.
 
 Example:
