@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import AdminPage from "./components/AdminPage.jsx";
 import PlantCard from "./components/PlantCard.jsx";
 
 const API_URL = "http://localhost:5000/api/plants";
@@ -7,6 +8,7 @@ const initialFilters = { search: "", category: "", sunlight: "", moisture: "", s
 export default function App() {
   const [filters, setFilters] = useState(initialFilters);
   const [plants, setPlants] = useState([]);
+  const [activeView, setActiveView] = useState("catalog");
   const [selectedPlant, setSelectedPlant] = useState(null);
   const [favorites, setFavorites] = useState(() => {
     const savedFavorites = localStorage.getItem("favoritePlantIds");
@@ -71,17 +73,50 @@ export default function App() {
   return (
     <main>
       <header className="hero">
-        <nav className="topbar"><span className="brand-mark">✿</span><strong>FIELDNOTES</strong><span className="nav-label">NATIVE PLANT LIBRARY</span></nav>
-        <div className="hero-copy">
-          <p className="eyebrow">GROW LOCAL · SUPPORT WILDLIFE</p>
-          <h1>Find the right plant<br/><em>for your place.</em></h1>
-          <p className="hero-subtitle">Explore native plants and discover what thrives in your garden.</p>
-          <div className="hero-stat"><strong>PLANT EXPLORER</strong><span>Search · Filter · Discover</span></div>
-        </div>
+        <nav className="topbar" aria-label="Main navigation">
+          <span className="brand-mark">✿</span>
+          <strong>FIELDNOTES</strong>
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className={`topbar-link${activeView === "catalog" ? " active" : ""}`}
+              aria-current={activeView === "catalog" ? "page" : undefined}
+              onClick={() => setActiveView("catalog")}
+            >
+              Explore
+            </button>
+            <button
+              type="button"
+              className={`topbar-link${activeView === "admin" ? " active" : ""}`}
+              aria-current={activeView === "admin" ? "page" : undefined}
+              onClick={() => {
+                setSelectedPlant(null);
+                setActiveView("admin");
+              }}
+            >
+              Admin
+            </button>
+          </div>
+          <span className="nav-label">NATIVE PLANT LIBRARY</span>
+        </nav>
+        {activeView === "admin" ? (
+          <div className="hero-copy">
+            <p className="eyebrow">CATALOG MANAGEMENT</p>
+            <h1>Manage the<br/><em>plant library.</em></h1>
+            <p className="hero-subtitle">A preview of the plant administration workspace.</p>
+          </div>
+        ) : (
+          <div className="hero-copy">
+            <p className="eyebrow">GROW LOCAL · SUPPORT WILDLIFE</p>
+            <h1>Find the right plant<br/><em>for your place.</em></h1>
+            <p className="hero-subtitle">Explore native plants and discover what thrives in your garden.</p>
+            <div className="hero-stat"><strong>PLANT EXPLORER</strong><span>Search · Filter · Discover</span></div>
+          </div>
+        )}
         <div className="hero-decoration" aria-hidden="true">✳</div>
       </header>
 
-      <section className="library">
+      {activeView === "admin" ? <AdminPage plants={plants} /> : <section className="library">
         <div className="section-heading">
           <div><p className="eyebrow dark">THE COLLECTION</p><h2>Explore the plants</h2></div>
           <p className="collection-note">A small starter collection of native favorites.</p>
@@ -117,7 +152,7 @@ export default function App() {
             >
               <label>PLANT TYPE
                 <select value={filters.category} onChange={e => update("category", e.target.value)}>
-                  <option value="">All types</option><option>Perennial</option><option>Tree</option><option>Grass</option><option>Fern</option>
+                  <option value="">All types</option><option>Perennial</option><option>Shrub</option><option>Tree</option><option>Grass</option><option>Fern</option>
                 </select>
               </label>
               <label>SUNLIGHT
@@ -204,7 +239,7 @@ export default function App() {
             />
           ))}</div>
         )}
-      </section>
+      </section>}
       <footer><span>FIELDNOTES / NATIVE PLANT LIBRARY</span><span>Made for curious growers.</span></footer>
     </main>
   );
