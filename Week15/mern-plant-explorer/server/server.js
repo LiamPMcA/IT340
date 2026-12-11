@@ -15,7 +15,10 @@ app.use("/api/plants", plantRoutes);
 // Consistent JSON error response for unexpected server errors.
 app.use((err, _req, res, _next) => {
   console.error(err);
-  res.status(500).json({ message: "Something went wrong on the server." });
+  const isInvalidInput = err.name === "ValidationError" || err.name === "CastError";
+  res.status(isInvalidInput ? 400 : 500).json({
+    message: isInvalidInput ? err.message : "Something went wrong on the server."
+  });
 });
 
 const PORT = process.env.PORT || 5000;

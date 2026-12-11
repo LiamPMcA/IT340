@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import AdminPage from "./components/AdminPage.jsx";
 import PlantCard from "./components/PlantCard.jsx";
 
@@ -29,25 +29,30 @@ export default function App() {
     return params.toString();
   }, [filters]);
 
+  const loadPlants = useCallback(async (signal) => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch(`${API_URL}?${queryString}`, { signal });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "The plant list could not be loaded.");
+      setPlants(data.plants);
+      return true;
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        setError(err.message || "Unable to connect to the server.");
+      }
+      return false;
+    } finally {
+      if (!signal?.aborted) setLoading(false);
+    }
+  }, [queryString]);
+
   useEffect(() => {
     const controller = new AbortController();
-    const loadPlants = async () => {
-      setLoading(true);
-      setError("");
-      try {
-        const response = await fetch(`${API_URL}?${queryString}`, { signal: controller.signal });
-        if (!response.ok) throw new Error("The plant list could not be loaded. Please try again.");
-        const data = await response.json();
-        setPlants(data.plants);
-      } catch (err) {
-        if (err.name !== "AbortError") setError(err.message || "Unable to connect to the server.");
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    };
-    loadPlants();
+    loadPlants(controller.signal);
     return () => controller.abort();
-  }, [queryString]);
+  }, [loadPlants]);
 
   const update = (key, value) => setFilters(current => ({ ...current, [key]: value }));
   const clearFilters = () => {
@@ -116,7 +121,7 @@ export default function App() {
         <div className="hero-decoration" aria-hidden="true">✳</div>
       </header>
 
-      {activeView === "admin" ? <AdminPage plants={plants} /> : <section className="library">
+      {activeView === "admin" ? <AdminPage onPlantsChanged={() => loadPlants()} /> : <section className="library">
         <div className="section-heading">
           <div><p className="eyebrow dark">THE COLLECTION</p><h2>Explore the plants</h2></div>
           <p className="collection-note">A small starter collection of native favorites.</p>

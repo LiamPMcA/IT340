@@ -68,7 +68,7 @@ const plants = [
     bloomSeason: ["Summer", "Fall"],
     nativeRange: "Eastern and central North America",
     wildlifeBenefits: ["Late-season nectar for bees and butterflies"],
-    imageUrl: ""
+    imageUrl: "/img/aster.jpg"
   },
   {
     commonName: "Cardinal Flower",
@@ -94,7 +94,7 @@ const plants = [
     bloomSeason: ["Summer"],
     nativeRange: "North America east of the Rocky Mountains",
     wildlifeBenefits: ["Nectar for bees, butterflies, and hummingbirds"],
-    imageUrl: ""
+    imageUrl: "/img/bergamont.webp"
   },
   {
     commonName: "White Oak",
@@ -107,7 +107,7 @@ const plants = [
     bloomSeason: ["Spring"],
     nativeRange: "Eastern North America",
     wildlifeBenefits: ["Acorns for birds and mammals", "Host plant for native caterpillars"],
-    imageUrl: ""
+    imageUrl: "/img/whiteoak.jpg"
   },
   {
     commonName: "Spicebush",
@@ -120,7 +120,7 @@ const plants = [
     bloomSeason: ["Spring"],
     nativeRange: "Eastern North America",
     wildlifeBenefits: ["Host plant for spicebush swallowtail caterpillars", "Berries for migrating birds"],
-    imageUrl: ""
+    imageUrl: "/img/Spicebrush.webp"
   },
   {
     commonName: "Switchgrass",
@@ -133,7 +133,7 @@ const plants = [
     bloomSeason: ["Summer"],
     nativeRange: "North America",
     wildlifeBenefits: ["Seeds and shelter for birds", "Cover for small wildlife"],
-    imageUrl: ""
+    imageUrl: "/img/SwitchGrass.jpg"
   }
 ];
 
